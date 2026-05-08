@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Landing Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+
+body{
+
+    background:
+    radial-gradient(circle at top left,#6a11cb 0%,transparent 35%),
+    radial-gradient(circle at center,#ff00cc 0%,transparent 30%),
+    radial-gradient(circle at right,#00e5ff 0%,transparent 35%),
+    #0b1020;
+
+    background-size:200% 200%;
+
+    animation:bgMove 15s ease infinite;
+
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:
+        0% 50%,
+        50% 50%,
+        100% 50%;
+    }
+
+    25%{
+        background-position:
+        20% 30%,
+        60% 40%,
+        90% 60%;
+    }
+
+    50%{
+        background-position:
+        40% 70%,
+        50% 20%,
+        80% 40%;
+    }
+
+    75%{
+        background-position:
+        20% 80%,
+        40% 60%,
+        70% 20%;
+    }
+
+    100%{
+        background-position:
+        0% 50%,
+        50% 50%,
+        100% 50%;
+    }
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+/* LOGO */
+
+.logo{
+    font-size:40px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#00e5ff;
+}
+
+/* BUTTON */
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:600;
+    color:white;
+    cursor:pointer;
+
+    background:linear-gradient(90deg,#8a2be2,#00e5ff);
+
+    transition:0.4s;
+
+    box-shadow:0 0 25px rgba(0,229,255,0.5);
+}
+
+/* BUTTON HOVER */
+
+.btn:hover{
+    transform:scale(1.08);
+
+    box-shadow:0 0 40px rgba(0,229,255,0.9);
+}
+
+/* HERO SECTION */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:50px 20px;
+}
+
+/* HERO TEXT */
+
+.hero h1{
+    font-size:90px;
+    line-height:1.1;
+    max-width:1000px;
+    font-weight:800;
+    margin-bottom:30px;
+}
+
+.hero p{
+    font-size:28px;
+    max-width:900px;
+    color:#ddd;
+    line-height:1.8;
+    margin-bottom:50px;
+}
+
+.hero button{
+    padding:20px 50px;
+    font-size:22px;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+    padding:60px 70px;
+}
+
+/* CARD */
+
+.card{
+    padding:45px;
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.07);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    transition:0.5s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* REMOVE OLD GLOW EFFECT */
+
+.card::before{
+    display:none;
+}
+
+/* CARD HOVER */
+
+.card:hover{
+    transform:translateY(-15px) scale(1.03);
+
+    box-shadow:0 0 35px rgba(0,229,255,0.25);
+}
+
+/* ICON */
+
+.icon{
+    width:80px;
+    height:80px;
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:35px;
+
+    margin-bottom:30px;
+
+    background:rgba(255,255,255,0.08);
+
+    color:#00e5ff;
+
+    box-shadow:0 0 20px rgba(0,229,255,0.3);
+
+    transition:0.4s;
+}
+
+.card:hover .icon{
+    transform:rotate(10deg) scale(1.1);
+
+    box-shadow:0 0 30px rgba(0,229,255,0.9);
+}
+
+/* CARD TEXT */
+
+.card h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.card p{
+    font-size:20px;
+    color:#ddd;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:80px;
+    padding:40px 70px;
+
+    border-top:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+
+    background:rgba(255,255,255,0.03);
+}
+
+/* FOOTER LINKS */
+
+.footer-links{
+    display:flex;
+    gap:30px;
+}
+
+.footer-links a{
+    color:#ddd;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#00e5ff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+nav{
+    padding:20px;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+.features{
+    padding:30px 20px;
+}
+
+footer{
+    padding:30px 20px;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        <span>◈</span> Nova .
+    </div>
+
+    <button class="btn">
+        Get Started
+    </button>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>
+        Connect in the<br>
+        Speed of Light
+    </h1>
+
+    <p>
+        A completely revolutionized team messaging platform.
+        Secure, instantaneous, and designed to look as good as it performs.
+    </p>
+
+    <button class="btn">
+        Experience Nova
+    </button>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="card">
+
+        <div class="icon">S</div>
+
+        <h2>Real-time Sync</h2>
+
+        <p>
+            Collaborate with your team instantly across the globe.
+            Our distributed network ensures messages arrive before you blink.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icon">E</div>
+
+        <h2>End-to-End Encrypted</h2>
+
+        <p>
+            Your data belongs to you.
+            Military-grade encryption protects your conversations from prying eyes at every step.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icon">W</div>
+
+        <h2>Custom Workflows</h2>
+
+        <p>
+            Tailor the platform to your needs.
+            Create automated bots, integrate tools, and streamline your daily operations seamlessly.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        © 2026 Nova Communications. All rights reserved.
+    </div>
+
+    <div class="footer-links">
+
+        <a href="#">Privacy Policy</a>
+
+        <a href="#">Terms of Service</a>
+
+        <a href="#">Contact Us</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
